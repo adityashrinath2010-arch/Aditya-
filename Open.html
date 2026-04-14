@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Meil 🍯</title>
+
+<style>
+body {
+  margin: 0;
+  background: #111;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.heart {
+  position: fixed;
+  color: pink;
+  animation: float 6s linear infinite;
+  font-size: 20px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+#box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: pink;
+  padding: 60px;
+  border-radius: 20px;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+  z-index: 2;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+#letter {
+  display: none;
+  position: absolute;
+  width: 90%;
+  max-width: 400px;
+  height: 75%;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: auto;
+  opacity: 0;
+  z-index: 2;
+}
+
+#ending {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  text-align: center;
+  padding-top: 40vh;
+  opacity: 0;
+  transition: opacity 1s;
+  z-index: 3;
+}
+
+#final {
+  font-size: 24px;
+  animation: heartbeat 1.2s infinite;
+  text-shadow: 0 0 10px pink, 0 0 20px pink;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+#name {
+  margin-top: 20px;
+  font-size: 26px;
+  color: pink;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div id="box">Tap ❤️</div>
+
+<div id="letter">
+  <div id="text"></div>
+  <div id="text2"></div>
+</div>
+
+<div id="ending">
+  <div id="final"></div>
+  <div id="name"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+var box = document.getElementById("box");
+var letter = document.getElementById("letter");
+var heartsContainer = document.getElementById("hearts");
+
+var readyForEnding = false;
+
+var msg1 = "Hey my strongest girl,\n\nI’m honestly in awe of how brave you are through all of this. The way you’re handling everything just shows how incredibly strong and resilient you truly are.\n\nEven on your toughest days, you shine in ways that inspire me so much. I’m so proud of you, and I know you’ll come out of this even stronger.\n\nI’ll be right here, always cheering for you. 💝";
+
+var msg2 = "\n\nYou, my Meil, are one of the strongest girls that I know. I’m awestruck by your resilience alone.\n\nI’m really glad that I’m in your life—not just as your boyfriend, but also as your friend.\n\nI hope my prayers can be even a small helping hand in your recovery.\n\nAnd listen… I love you from the bottom of my heart, and I’m not going anywhere.\n\nJust focus on your recovery. If you need me, I’ll be there.\n\nI don’t like seeing my strong girl lose hope, so get well soon.\n\nI don’t know about others, but I’m with you, my Meil 🍯\n\nTruly yours,\n-D’oro✨\n\n( tap )";
+
+var finalMsg = "And no matter how hard it gets…\n\nI’m not going anywhere.\n\nSo, no matter the time just get well I'm there with you. ❤️";
+
+var name = "Meil 🍯";
+
+function createHeart(){
+  var heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  heartsContainer.appendChild(heart);
+  setTimeout(()=>heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+function burstHearts(x, y){
+  for(let i = 0; i < 12; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    heart.style.animation = "none";
+
+    let angle = Math.random() * 2 * Math.PI;
+    let distance = Math.random() * 100 + 50;
+
+    let dx = Math.cos(angle) * distance;
+    let dy = Math.sin(angle) * distance;
+
+    heart.style.transition = "all 0.8s ease-out";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.style.transform = `translate(${dx}px, ${dy}px) scale(1.5)`;
+      heart.style.opacity = "0";
+    },10);
+
+    setTimeout(()=>heart.remove(), 800);
+  }
+}
+
+function type(el, text, speed, done){
+  var i = 0;
+  function t(){
+    if(i < text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(t, speed);
+    } else {
+      if(done) done();
+    }
+  }
+  t();
+}
+
+box.onclick = function(e){
+
+  burstHearts(e.clientX, e.clientY);
+
+  box.style.display = "none";
+  letter.style.display = "block";
+
+  setTimeout(()=>{
+    letter.style.opacity = "1";
+    letter.style.top = "50%";
+  },50);
+
+  type(document.getElementById("text"), msg1, 25, function(){
+    setTimeout(function(){
+      type(document.getElementById("text2"), msg2, 25, function(){
+        readyForEnding = true;
+      });
+    }, 1500);
+  });
+
+};
+
+letter.onclick = function(e){
+
+  burstHearts(e.clientX, e.clientY);
+
+  if(readyForEnding){
+    var ending = document.getElementById("ending");
+    ending.style.display = "block";
+
+    setTimeout(()=>{ ending.style.opacity = "1"; },50);
+
+    setTimeout(function(){
+      document.getElementById("final").innerHTML = finalMsg;
+    },1000);
+
+    setTimeout(function(){
+      document.getElementById("name").innerHTML = name;
+    },2500);
+  }
+
+};
+
+});
+</script>
+
+</body>
+</html>
