@@ -13,6 +13,7 @@ body {
   overflow: hidden;
 }
 
+/* FLOATING HEARTS */
 .heart {
   position: fixed;
   color: pink;
@@ -23,30 +24,84 @@ body {
 }
 
 @keyframes float {
-  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
 }
 
+/* GIFT BOX */
 #box {
   position: absolute;
-  top: 50%;
+  top: 55%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: pink;
-  padding: 60px;
-  border-radius: 20px;
+  width: 180px;
+  height: 140px;
   cursor: pointer;
-  animation: pulse 2s infinite;
   z-index: 2;
 }
 
-@keyframes pulse {
-  0% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.05); }
-  100% { transform: translate(-50%, -50%) scale(1); }
+.gift-base {
+  width: 180px;
+  height: 110px;
+  background: #ff5c8a;
+  border-radius: 0 0 15px 15px;
+  position: absolute;
+  bottom: 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
 }
 
+.gift-lid {
+  width: 190px;
+  height: 40px;
+  background: #ff7da5;
+  border-radius: 10px;
+  position: absolute;
+  top: 0;
+  left: -5px;
+  transition: transform 1s ease;
+  transform-origin: left center;
+}
+
+.ribbon-v {
+  position: absolute;
+  width: 20px;
+  height: 110px;
+  background: white;
+  left: 80px;
+}
+
+.ribbon-h {
+  position: absolute;
+  width: 180px;
+  height: 20px;
+  background: white;
+  top: 45px;
+}
+
+/* CLOSED LETTER */
+#closedLetter {
+  display: none;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, 80px);
+  font-size: 70px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: 3;
+}
+
+/* OPEN LETTER */
 #letter {
   display: none;
   position: absolute;
@@ -55,15 +110,25 @@ body {
   height: 75%;
   background: white;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 12px;
   top: 60%;
   left: 50%;
   transform: translate(-50%, -50%);
   overflow: auto;
   opacity: 0;
   z-index: 2;
+  transition: all 1s ease;
+  box-shadow: 0 0 30px rgba(255,192,203,0.35);
 }
 
+/* TEXT */
+#text,
+#text2 {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* ENDING */
 #ending {
   display: none;
   position: fixed;
@@ -76,14 +141,20 @@ body {
   text-align: center;
   padding-top: 40vh;
   opacity: 0;
-  transition: opacity 1s;
-  z-index: 3;
+  transition: opacity 1s ease;
+  z-index: 5;
 }
 
 #final {
   font-size: 24px;
-  animation: heartbeat 1.2s infinite;
   text-shadow: 0 0 10px pink, 0 0 20px pink;
+  animation: heartbeat 1.2s infinite;
+}
+
+#name {
+  margin-top: 20px;
+  font-size: 28px;
+  color: pink;
 }
 
 @keyframes heartbeat {
@@ -93,67 +164,120 @@ body {
   60% { transform: scale(1.12); }
   100% { transform: scale(1); }
 }
-
-#name {
-  margin-top: 20px;
-  font-size: 26px;
-  color: pink;
-}
 </style>
 </head>
 
 <body>
 
+<!-- FLOATING HEARTS -->
 <div id="hearts"></div>
 
-<div id="box">Tap ❤️</div>
+<!-- GIFT BOX -->
+<div id="box">
 
-<div id="letter">
-  <div id="text"></div>
-  <div id="text2"></div>
+  <div class="gift-lid"></div>
+
+  <div class="gift-base">
+    <div class="ribbon-v"></div>
+    <div class="ribbon-h"></div>
+  </div>
+
 </div>
 
+<!-- CLOSED LETTER -->
+<div id="closedLetter">
+  💌
+</div>
+
+<!-- OPEN LETTER -->
+<div id="letter">
+
+  <div id="text"></div>
+
+  <div id="text2"></div>
+
+</div>
+
+<!-- ENDING -->
 <div id="ending">
   <div id="final"></div>
   <div id="name"></div>
 </div>
 
 <script>
+
 document.addEventListener("DOMContentLoaded", function(){
 
 var box = document.getElementById("box");
 var letter = document.getElementById("letter");
+var closedLetter = document.getElementById("closedLetter");
 var heartsContainer = document.getElementById("hearts");
 
 var readyForEnding = false;
 
-var msg1 = "Hey my strongest girl,\n\nI’m honestly in awe of how brave you are through all of this. The way you’re handling everything just shows how incredibly strong and resilient you truly are.\n\nEven on your toughest days, you shine in ways that inspire me so much. I’m so proud of you, and I know you’ll come out of this even stronger.\n\nI’ll be right here, always cheering for you. 💝";
+/* YOUR MESSAGE */
+var msg1 =
+"Hey my strongest girl,\n\n" +
+"I’m honestly in awe of how brave you are through all of this. " +
+"The way you’re handling everything just shows how incredibly strong and resilient you truly are.\n\n" +
+"Even on your toughest days, you shine in ways that inspire me so much. " +
+"I’m so proud of you, and I know you’ll come out of this even stronger.\n\n" +
+"I’ll be right here, always cheering for you. 💝";
 
-var msg2 = "\n\nYou, my Meil, are one of the strongest girls that I know. I’m awestruck by your resilience alone.\n\nI’m really glad that I’m in your life—not just as your boyfriend, but also as your friend.\n\nI hope my prayers can be even a small helping hand in your recovery.\n\nAnd listen… I love you from the bottom of my heart, and I’m not going anywhere.\n\nJust focus on your recovery. If you need me, I’ll be there.\n\nI don’t like seeing my strong girl lose hope, so get well soon.\n\nI don’t know about others, but I’m with you, my Meil 🍯\n\nTruly yours,\n-D’oro✨\n\n( tap )";
+var msg2 =
+"\n\nYou, my Meil, are one of the strongest girls that I know. " +
+"I’m awestruck by your resilience alone.\n\n" +
+"I’m really glad that I’m in your life—not just as your boyfriend, but also as your friend.\n\n" +
+"I hope my prayers can be even a small helping hand in your recovery.\n\n" +
+"And listen… I love you from the bottom of my heart, and I’m not going anywhere.\n\n" +
+"Just focus on your recovery. If you need me, I’ll be there.\n\n" +
+"I don’t like seeing my strong girl lose hope, so get well soon.\n\n" +
+"I’m with you, my Meil 🍯\n\n" +
+"Truly yours,\n-D’oro✨\n\n" +
+"( tap )";
 
-var finalMsg = "And no matter how hard it gets…\n\nI’m not going anywhere.\n\nSo, no matter the time just get well I'm there with you. ❤️";
+var finalMsg =
+"And no matter how hard it gets…\n\n" +
+"I’m not going anywhere.\n\n" +
+"So no matter the time,\nI’ll be there with you. ❤️";
 
 var name = "Meil 🍯";
 
+/* FLOATING HEARTS */
 function createHeart(){
+
   var heart = document.createElement("div");
+
   heart.className = "heart";
   heart.innerHTML = "❤️";
+
   heart.style.left = Math.random() * 100 + "vw";
   heart.style.fontSize = (Math.random() * 20 + 10) + "px";
   heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
   heartsContainer.appendChild(heart);
-  setTimeout(()=>heart.remove(), 6000);
+
+  setTimeout(function(){
+    heart.remove();
+  },6000);
+
 }
+
 setInterval(createHeart, 400);
 
+/* HEART BURST */
 function burstHearts(x, y){
+
   for(let i = 0; i < 12; i++){
+
     let heart = document.createElement("div");
+
     heart.className = "heart";
     heart.innerHTML = "❤️";
+
     heart.style.left = x + "px";
     heart.style.top = y + "px";
+
     heart.style.animation = "none";
 
     let angle = Math.random() * 2 * Math.PI;
@@ -163,70 +287,141 @@ function burstHearts(x, y){
     let dy = Math.sin(angle) * distance;
 
     heart.style.transition = "all 0.8s ease-out";
+
     document.body.appendChild(heart);
 
-    setTimeout(()=>{
-      heart.style.transform = `translate(${dx}px, ${dy}px) scale(1.5)`;
+    setTimeout(function(){
+
+      heart.style.transform =
+      `translate(${dx}px, ${dy}px) scale(1.5)`;
+
       heart.style.opacity = "0";
+
     },10);
 
-    setTimeout(()=>heart.remove(), 800);
+    setTimeout(function(){
+      heart.remove();
+    },800);
+
   }
+
 }
 
+/* TYPEWRITER */
 function type(el, text, speed, done){
+
   var i = 0;
+
   function t(){
+
     if(i < text.length){
+
       el.innerHTML += text.charAt(i);
+
       i++;
+
       setTimeout(t, speed);
+
     } else {
+
       if(done) done();
+
     }
+
   }
+
   t();
+
 }
 
+/* STEP 1 — OPEN GIFT */
 box.onclick = function(e){
 
   burstHearts(e.clientX, e.clientY);
 
-  box.style.display = "none";
+  var lid = document.querySelector(".gift-lid");
+
+  lid.style.transform = "rotate(-110deg)";
+
+  setTimeout(function(){
+
+    closedLetter.style.display = "block";
+
+    setTimeout(function(){
+
+      closedLetter.style.opacity = "1";
+
+      closedLetter.style.transform =
+      "translate(-50%, -120px)";
+
+    },50);
+
+  },700);
+
+};
+
+/* STEP 2 — OPEN LETTER */
+closedLetter.onclick = function(e){
+
+  burstHearts(e.clientX, e.clientY);
+
+  closedLetter.style.display = "none";
+
   letter.style.display = "block";
 
-  setTimeout(()=>{
+  setTimeout(function(){
+
     letter.style.opacity = "1";
+
     letter.style.top = "50%";
+
   },50);
 
   type(document.getElementById("text"), msg1, 25, function(){
+
     setTimeout(function(){
+
       type(document.getElementById("text2"), msg2, 25, function(){
+
         readyForEnding = true;
+
       });
-    }, 1500);
+
+    },1500);
+
   });
 
 };
 
+/* STEP 3 — FINAL ENDING */
 letter.onclick = function(e){
 
   burstHearts(e.clientX, e.clientY);
 
   if(readyForEnding){
+
     var ending = document.getElementById("ending");
+
     ending.style.display = "block";
 
-    setTimeout(()=>{ ending.style.opacity = "1"; },50);
+    setTimeout(function(){
+
+      ending.style.opacity = "1";
+
+    },50);
 
     setTimeout(function(){
+
       document.getElementById("final").innerHTML = finalMsg;
+
     },1000);
 
     setTimeout(function(){
+
       document.getElementById("name").innerHTML = name;
+
     },2500);
+
   }
 
 };
